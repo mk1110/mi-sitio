@@ -23,6 +23,7 @@ const jsonLd = {
   jobTitle: site.role,
   description: site.description,
   url: base.href,
+  image: new URL('/perfil.webp', base).href,
   // Solo se declara si hay un email público configurado
   ...(site.email ? { email: `mailto:${site.email}` } : {}),
   sameAs: socials.filter((social) => social.href.startsWith('http')).map((social) => social.href),

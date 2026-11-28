@@ -20,93 +20,120 @@ const roles = site.roles;
   </div>
 
   <div class="container-page">
-    <p
-      data-reveal
-      class="inline-flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white/60 px-3 py-1 text-xs font-medium text-zinc-600 backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400"
-    >
-      <span class="relative flex size-2" aria-hidden="true">
-        <span
-          class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75"
-        ></span>
-        <span class="relative inline-flex size-2 rounded-full bg-emerald-500"></span>
-      </span>
-      {site.availability}
-    </p>
+    <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
+      <div>
+        <p
+          data-reveal
+          class="inline-flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white/60 px-3 py-1 text-xs font-medium text-zinc-600 backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400"
+        >
+          <span class="relative flex size-2" aria-hidden="true">
+            <span
+              class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75"
+            ></span>
+            <span class="relative inline-flex size-2 rounded-full bg-emerald-500"></span>
+          </span>
+          {site.availability}
+        </p>
 
-    <p
-      data-reveal
-      style="--reveal-delay:70ms"
-      class="mt-8 text-sm font-medium text-zinc-600 dark:text-zinc-400"
-    >
-      Hola, soy <span class="font-semibold text-zinc-900 dark:text-zinc-100">{site.name}</span>
-    </p>
+        <p
+          data-reveal
+          style="--reveal-delay:70ms"
+          class="mt-8 text-sm font-medium text-zinc-600 dark:text-zinc-400"
+        >
+          Hola, soy <span class="font-semibold text-zinc-900 dark:text-zinc-100">{site.name}</span>
+        </p>
 
-    <h1
-      data-reveal
-      style="--reveal-delay:140ms"
-      class="mt-3 max-w-3xl select-none text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl"
-    >
-      <!-- Texto real para SEO y lectores de pantalla: la animación va aparte. -->
-      <span class="sr-only">{site.role}</span>
+        <h1
+          data-reveal
+          style="--reveal-delay:140ms"
+          class="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl"
+        >
+          <!-- Texto real para SEO y lectores de pantalla: la animación va aparte. -->
+          <span class="sr-only">{site.role}</span>
 
-      <!--
-        Todos los roles se apilan en la misma celda de la grilla. Los ocultos
-        siguen ocupando espacio, así el titular nunca salta de alto cuando el
-        texto que se está escribiendo es más corto.
-      -->
-      <span class="grid" aria-hidden="true">
-        {
-          roles.map((role) => (
-            <span class="invisible col-start-1 row-start-1">{role}</span>
-          ))
-        }
-        <span
-          class="text-gradient-anim text-caret col-start-1 row-start-1"
-          data-typewriter
-          data-roles={JSON.stringify(roles)}
-        >{roles[0]}</span>
-      </span>
-    </h1>
+          <!--
+            Todos los roles se apilan en la misma celda de la grilla. Los ocultos
+            siguen ocupando espacio, así el titular nunca salta de alto cuando el
+            texto que se está escribiendo es más corto.
+          -->
+          <span class="grid" aria-hidden="true">
+            {
+              roles.map((role) => (
+                <span class="invisible col-start-1 row-start-1">{role}</span>
+              ))
+            }
+            <span
+              class="text-gradient-anim text-caret col-start-1 row-start-1"
+              data-typewriter
+              data-roles={JSON.stringify(roles)}
+            >{roles[0]}</span>
+          </span>
+        </h1>
 
-    <p
-      data-reveal
-      style="--reveal-delay:210ms"
-      class="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-600 sm:text-xl dark:text-zinc-400"
-    >
-      {site.tagline}
-    </p>
+        <p
+          data-reveal
+          style="--reveal-delay:210ms"
+          class="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-600 sm:text-xl dark:text-zinc-400"
+        >
+          {site.tagline}
+        </p>
 
-    <div
-      data-reveal
-      style="--reveal-delay:280ms"
-      class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center"
-    >
-      <a
-        href="#proyectos"
-        class="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-500 px-5 py-3 font-semibold text-white shadow-lg shadow-accent-500/25 transition-all hover:-translate-y-0.5 hover:bg-accent-600 hover:shadow-accent-500/40"
+        <div
+          data-reveal
+          style="--reveal-delay:280ms"
+          class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center"
+        >
+          <a
+            href="#proyectos"
+            class="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-500 px-5 py-3 font-semibold text-white shadow-lg shadow-accent-500/25 transition-all hover:-translate-y-0.5 hover:bg-accent-600 hover:shadow-accent-500/40"
+          >
+            Ver proyectos
+            <Icon name="arrow-right" class="size-4" />
+          </a>
+          <a
+            href={contact.href}
+            target={contact.href.startsWith('http') ? '_blank' : undefined}
+            rel={contact.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            class="inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-white/60 px-5 py-3 font-semibold text-zinc-900 backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900/60 dark:text-zinc-100 dark:hover:bg-zinc-800"
+          >
+            Contactar
+            <Icon name={contact.icon} class="size-4" />
+          </a>
+        </div>
+
+        <p
+          data-reveal
+          style="--reveal-delay:350ms"
+          class="mt-10 inline-flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-500"
+        >
+          <Icon name="map-pin" class="size-4" />
+          {site.location}
+        </p>
+      </div>
+
+      <div
+        data-reveal
+        style="--reveal-delay:210ms"
+        class="relative isolate mx-auto w-52 sm:w-60 lg:mx-0 lg:w-64"
       >
-        Ver proyectos
-        <Icon name="arrow-right" class="size-4" />
-      </a>
-      <a
-        href={contact.href}
-        target={contact.href.startsWith('http') ? '_blank' : undefined}
-        rel={contact.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-        class="inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-white/60 px-5 py-3 font-semibold text-zinc-900 backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900/60 dark:text-zinc-100 dark:hover:bg-zinc-800"
-      >
-        Contactar
-        <Icon name={contact.icon} class="size-4" />
-      </a>
+        <div
+          class="absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-tr from-accent-500/25 via-accent-500/10 to-transparent blur-2xl"
+          aria-hidden="true"
+        >
+        </div>
+        <img
+          src="/perfil.webp"
+          srcset="/perfil-400.webp 400w, /perfil.webp 800w"
+          sizes="(min-width: 1024px) 16rem, 15rem"
+          width="800"
+          height="1000"
+          alt="Retrato de Aballay Mariano"
+          loading="eager"
+          decoding="async"
+          class="aspect-[4/5] w-full rounded-3xl border border-zinc-200/80 object-cover object-top shadow-2xl shadow-accent-500/10 dark:border-zinc-800"
+        />
+      </div>
     </div>
-
-    <p
-      data-reveal
-      style="--reveal-delay:350ms"
-      class="mt-10 inline-flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-500"
-    >
-      <Icon name="map-pin" class="size-4" />
-      {site.location}
-    </p>
   </div>
 </section>
 
