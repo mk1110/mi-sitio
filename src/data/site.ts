@@ -25,6 +25,8 @@ export interface Project {
   repo?: string;
   /** Enlace al sitio en producción. */
   demo?: string;
+  /** Captura de pantalla en `public/` (ej. `/proyectos/mi-proyecto.webp`). */
+  image?: string;
   featured?: boolean;
 }
 
@@ -135,26 +137,12 @@ export const skills: SkillGroup[] = [
 
 export const projects: Project[] = [
   {
-    title: 'Foro Dev',
+    title: 'Compras de Insumos',
     description:
-      'Foro para desarrolladores: comunidad para publicar y responder consultas técnicas, compartir soluciones y aprender en conjunto.',
-    tags: ['Node.js', 'JavaScript', 'MySQL'],
-    demo: 'https://forodev-production.up.railway.app',
-    featured: true,
-  },
-  {
-    title: 'Stock de Productos',
-    description:
-      'Sitio web para la gestión de stock: control de inventario, existencias y movimientos de productos.',
-    tags: ['Python', 'Flask', 'Bootstrap'],
-    demo: 'https://web-production-22718.up.railway.app',
-  },
-  {
-    title: 'Peluquería Elegant Man',
-    description:
-      'Sitio web para una peluquería: servicios, precios, ubicación y contacto con cita previa.',
-    tags: ['Python', 'Flask', 'Bootstrap'],
-    demo: 'https://peluqueriaelegantman.vercel.app',
+      'Aplicación web para registrar compras por local y consultar los totales mensuales, con cuentas de usuario y datos privados por cuenta.',
+    tags: ['Python', 'Flask', 'Supabase'],
+    demo: 'https://facturas-umber.vercel.app/',
+    image: '/proyectos/compras.webp',
   },
   {
     title: 'Planificador de Tareas',
@@ -162,6 +150,7 @@ export const projects: Project[] = [
       'Aplicación web para organizar tu día a día: tareas separadas en categorías laboral, cotidiana y médica, con registro de usuarios e inicio de sesión.',
     tags: ['Python', 'Flask', 'PostgreSQL', 'Tailwind CSS'],
     demo: 'https://planificador-tareas-gamma.vercel.app',
+    image: '/proyectos/planificador.webp',
   },
 ];
 
